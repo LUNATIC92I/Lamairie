@@ -291,7 +291,7 @@ export default async function HomePage() {
           </Reveal>
           <div className="py-20 lg:col-span-7 lg:py-28 lg:pl-20">
             <SectionHeading index="05" eyebrow="Le mot du Maire" title={mayor.name} />
-            {mayor.isPlaceholder && <PlaceholderTag className="mt-4" label="Informations en attente de validation" />}
+            {mayor.isPlaceholder && <PlaceholderTag className="mt-4" label="Message officiel en attente de validation" />}
             <Reveal delay={0.1}>
               <blockquote className="relative mt-8 font-serif text-2xl leading-relaxed text-navy md:text-[1.7rem]">
                 <span className="absolute -left-2 -top-8 font-serif text-8xl leading-none text-gold/40" aria-hidden>“</span>

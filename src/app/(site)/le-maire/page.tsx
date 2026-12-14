@@ -38,7 +38,7 @@ export default async function MairePage() {
         imageAlt={photos.nation.alt}
         crumbs={[{ label: "Accueil", href: "/" }, { label: "Le Maire" }]}
       >
-        {mayor.isPlaceholder && <PlaceholderTag className="mt-6 !border-gold-300/60 !bg-gold/15 !text-gold-300" label="Informations officielles en attente" />}
+        {mayor.isPlaceholder && <PlaceholderTag className="mt-6 !border-gold-300/60 !bg-gold/15 !text-gold-300" label="Biographie officielle en attente" />}
       </PageHero>
 
       <section id="biographie" className="section">

@@ -14,7 +14,7 @@ export function Logo({ light = false, size = 52, className }: { light?: boolean;
         priority
         className="shrink-0 rounded-full bg-white shadow-sm ring-1 ring-black/5 transition-transform duration-500 group-hover:rotate-[8deg]"
       />
-      <span className="flex flex-col leading-none">
+      <span className="flex flex-col whitespace-nowrap leading-none">
         <span className={cn("text-[0.62rem] font-bold uppercase tracking-[0.22em]", light ? "text-gold-300" : "text-gold-700")}>
           Commune de la Ville
         </span>

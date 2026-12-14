@@ -54,7 +54,7 @@ export const defaultSite: SiteSettings = {
 
 export const defaultMayor: MayorSettings = {
   isPlaceholder: true,
-  name: "[Nom du Maire de la Ville]",
+  name: "Senoussi Hassana",
   title: "Maire de la Ville de N'Djamena",
   portrait: "",
   inOfficeSince: "[Date de prise de fonction]",

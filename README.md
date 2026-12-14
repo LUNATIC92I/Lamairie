@@ -180,7 +180,7 @@ docs/                   direction artistique, logo source
 
 | Élément | Où le modifier |
 | --- | --- |
-| Nom, portrait, biographie, parcours, vision et message du Maire | Admin › Le Maire |
+| Portrait, biographie, parcours, vision et message du Maire (nom déjà renseigné : Senoussi Hassana) | Admin › Le Maire |
 | Adresse, téléphones, courriel, horaires, réseaux sociaux | Admin › Coordonnées & chiffres |
 | Chiffres clés (population, superficie…) avec leur source | Admin › Coordonnées & chiffres |
 | Projets de démonstration (`demo-…`) | Admin › Projets — à supprimer ou remplacer |

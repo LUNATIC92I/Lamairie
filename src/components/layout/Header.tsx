@@ -22,7 +22,7 @@ function DesktopItem({ item, pathname, solid }: { item: NavItem; pathname: strin
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const active = isActive(pathname, item.href);
   const base = cn(
-    "relative flex items-center gap-1 rounded-full px-3 py-2 text-[0.86rem] font-semibold transition-colors",
+    "relative flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.84rem] 2xl:px-3 2xl:text-[0.86rem] font-semibold transition-colors",
     solid ? "text-navy hover:bg-navy/5" : "text-white/90 hover:bg-white/10 hover:text-white",
   );
   const indicator = active && (
@@ -253,7 +253,7 @@ export function Header() {
             </ul>
           </div>
         </div>
-        <div className="container flex h-[var(--header-h)] items-center justify-between gap-6">
+        <div className="container flex h-[var(--header-h)] items-center justify-between gap-4">
           <Logo light={!solid} size={50} />
           <nav aria-label="Navigation principale" className="hidden xl:block">
             <ul className="flex items-center gap-0.5">

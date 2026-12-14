@@ -37,7 +37,7 @@ async function main() {
   if ((await prisma.orgUnit.count()) === 0) {
     const exec = await prisma.orgUnit.create({
       data: {
-        name: "Maire de la Ville de N'Djamena", type: "EXECUTIF", headTitle: "Maire de la Ville", headName: "[À compléter]", order: 0,
+        name: "Maire de la Ville de N'Djamena", type: "EXECUTIF", headTitle: "Maire de la Ville", headName: "Senoussi Hassana", order: 0,
         description: "Le Maire de la Ville, assisté de ses adjoints, met en œuvre les délibérations du conseil municipal et dirige l'administration communale.",
         missions: "Exécution des délibérations du conseil\nDirection de l'administration municipale\nOfficier d'état civil et de police administrative\nReprésentation de la Commune",
       },

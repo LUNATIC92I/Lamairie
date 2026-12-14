@@ -9,3 +9,6 @@ storage/uploads/*
 !storage/uploads/.gitkeep
 .DS_Store
 npm-debug.log*
+
+# Livrables lourds (présentation, vidéo)
+livrables/
