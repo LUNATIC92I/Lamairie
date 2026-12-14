@@ -8,14 +8,14 @@ export function ProgressBar({ value, dark, className }: { value: number; dark?: 
     <div className={cn("w-full", className)}>
       <div className={cn("mb-2 flex justify-between text-xs font-semibold", dark ? "text-white/60" : "text-stone-700")}>
         <span>Avancement</span>
-        <span className={dark ? "text-gold-300" : "text-navy"}>{v} %</span>
+        <span className={dark ? "text-leaf-300" : "text-royal"}>{v} %</span>
       </div>
       <div
         className={cn("h-1.5 overflow-hidden rounded-full", dark ? "bg-white/10" : "bg-stone")}
         role="progressbar" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100} aria-label="Avancement du projet"
       >
         <motion.div
-          className="h-full rounded-full bg-gradient-to-r from-gold-600 to-gold"
+          className="h-full rounded-full bg-gradient-to-r from-leaf-600 to-leaf"
           initial={{ width: 0 }}
           whileInView={{ width: `${v}%` }}
           viewport={{ once: true }}

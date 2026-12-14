@@ -58,7 +58,7 @@ export default async function PublicationsPage({ searchParams }: Props) {
                   {[["", "Tous les documents", counts.reduce((s, c) => s + c._count, 0)] as const, ...Object.entries(publicationTypeLabels).map(([k, l]) => [k, l, countOf(k)] as const)].map(([k, l, n]) => (
                     <li key={k}>
                       <Link href={k ? `/publications?type=${k}` : "/publications"} aria-current={(type || "") === k ? "page" : undefined}
-                        className={cn("flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition", (type || "") === k ? "bg-navy text-white" : "text-navy hover:bg-white")}>
+                        className={cn("flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition", (type || "") === k ? "bg-royal text-white" : "text-royal hover:bg-white")}>
                         {l} <span className={cn("rounded-full px-2 py-0.5 text-xs", (type || "") === k ? "bg-white/15" : "bg-stone")}>{n}</span>
                       </Link>
                     </li>
@@ -71,23 +71,23 @@ export default async function PublicationsPage({ searchParams }: Props) {
             <Stagger as="ul" className="space-y-4">
               {items.map((p) => (
                 <StaggerItem as="li" key={p.id}>
-                  <div className="group grid gap-5 rounded-2xl border border-navy/10 bg-white p-6 transition duration-300 hover:border-navy/30 hover:shadow-soft sm:grid-cols-[64px_1fr_auto] sm:items-center">
-                    <div className="relative flex h-16 w-14 items-center justify-center rounded-md border border-navy/15 bg-ivory">
-                      <span className="absolute right-0 top-0 h-3.5 w-3.5 rounded-bl-md border-b border-l border-navy/15 bg-white" aria-hidden />
-                      <FileText className="h-6 w-6 text-navy" strokeWidth={1.5} />
+                  <div className="group grid gap-5 rounded-2xl border border-royal/10 bg-white p-6 transition duration-300 hover:border-royal/30 hover:shadow-soft sm:grid-cols-[64px_1fr_auto] sm:items-center">
+                    <div className="relative flex h-16 w-14 items-center justify-center rounded-md border border-royal/15 bg-mist">
+                      <span className="absolute right-0 top-0 h-3.5 w-3.5 rounded-bl-md border-b border-l border-royal/15 bg-white" aria-hidden />
+                      <FileText className="h-6 w-6 text-royal" strokeWidth={1.5} />
                     </div>
                     <div>
                       <p className="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-wider">
-                        <span className="text-gold-700">{publicationTypeLabels[p.type]}</span>
+                        <span className="text-leaf-700">{publicationTypeLabels[p.type]}</span>
                         {p.reference && <span className="text-stone-500">Réf. {p.reference}</span>}
                         <span className="text-stone-500">{formatDate(p.publishedAt)}</span>
                         {p.isPlaceholder && <PlaceholderTag label="Exemple" />}
                       </p>
-                      <h2 className="mt-2 text-lg font-bold leading-snug text-navy">{p.title}</h2>
+                      <h2 className="mt-2 text-lg font-bold leading-snug text-royal">{p.title}</h2>
                       <p className="mt-1 text-sm text-stone-700">{p.description}</p>
                     </div>
                     {p.fileUrl ? (
-                      <a href={p.fileUrl} target="_blank" rel="noopener" className="btn btn-navy !py-2.5" download>
+                      <a href={p.fileUrl} target="_blank" rel="noopener" className="btn btn-royal !py-2.5" download>
                         <Download className="h-4 w-4" /> PDF{p.fileSize ? ` · ${p.fileSize}` : ""}
                       </a>
                     ) : (
@@ -97,7 +97,7 @@ export default async function PublicationsPage({ searchParams }: Props) {
                 </StaggerItem>
               ))}
             </Stagger>
-            {items.length === 0 && <p className="rounded-2xl border border-dashed border-navy/20 p-10 text-center text-stone-700">Aucun document ne correspond à votre recherche.</p>}
+            {items.length === 0 && <p className="rounded-2xl border border-dashed border-royal/20 p-10 text-center text-stone-700">Aucun document ne correspond à votre recherche.</p>}
           </div>
         </div>
       </section>

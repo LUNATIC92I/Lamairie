@@ -24,12 +24,12 @@ export function ProjectExplorer({ projects, categories, statuses }: { projects: 
         <div className="scrollbar-none -mx-5 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:flex-wrap lg:px-0" role="group" aria-label="Filtrer par catégorie">
           {[{ value: "", label: "Toutes les catégories" }, ...categories].map((c) => (
             <button key={c.value} onClick={() => setCat(c.value)} aria-pressed={cat === c.value}
-              className={cn("shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition", cat === c.value ? "border-navy bg-navy text-white" : "border-navy/15 bg-white text-navy hover:border-navy")}>
+              className={cn("shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition", cat === c.value ? "border-royal bg-royal text-white" : "border-royal/15 bg-white text-royal hover:border-royal")}>
               {c.label}
             </button>
           ))}
         </div>
-        <label className="flex items-center gap-3 text-sm font-semibold text-navy">
+        <label className="flex items-center gap-3 text-sm font-semibold text-royal">
           État
           <select value={status} onChange={(e) => setStatus(e.target.value)} className="field !w-auto !py-2">
             <option value="">Tous</option>
@@ -45,16 +45,16 @@ export function ProjectExplorer({ projects, categories, statuses }: { projects: 
               <Link href={`/projets/${p.slug}`} className="group block">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-stone">
                   {p.coverImage && <Image src={p.coverImage} alt="" fill sizes="(min-width:1280px) 30vw, (min-width:768px) 45vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />}
-                  <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-navy shadow-soft">
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-royal shadow-soft">
                     <span className="h-2 w-2 rounded-full" style={{ background: p.color }} /> {p.statusLabel}
                   </span>
                   {p.isPlaceholder && <span className="placeholder-tag absolute right-4 top-4">Démonstration</span>}
-                  <span className="absolute bottom-4 right-4 flex h-11 w-11 translate-y-3 items-center justify-center rounded-full bg-gold text-navy-950 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                  <span className="absolute bottom-4 right-4 flex h-11 w-11 translate-y-3 items-center justify-center rounded-full bg-leaf text-royal-950 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                     <ArrowUpRight className="h-5 w-5" />
                   </span>
                 </div>
-                <p className="mt-5 text-xs font-bold uppercase tracking-label text-gold-700">{p.categoryLabel}</p>
-                <h3 className="mt-2 text-xl font-bold leading-snug text-navy">{p.title}</h3>
+                <p className="mt-5 text-xs font-bold uppercase tracking-label text-leaf-700">{p.categoryLabel}</p>
+                <h3 className="mt-2 text-xl font-bold leading-snug text-royal">{p.title}</h3>
                 <p className="mt-2 line-clamp-2 text-stone-700">{p.summary}</p>
                 <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-stone-500">
                   <span className="flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5" /> {p.district || p.location}</span>
@@ -66,7 +66,7 @@ export function ProjectExplorer({ projects, categories, statuses }: { projects: 
           ))}
         </AnimatePresence>
       </motion.ul>
-      {list.length === 0 && <p className="mt-10 rounded-2xl border border-dashed border-navy/20 p-10 text-center text-stone-700">Aucun projet ne correspond à ces critères.</p>}
+      {list.length === 0 && <p className="mt-10 rounded-2xl border border-dashed border-royal/20 p-10 text-center text-stone-700">Aucun projet ne correspond à ces critères.</p>}
     </div>
   );
 }

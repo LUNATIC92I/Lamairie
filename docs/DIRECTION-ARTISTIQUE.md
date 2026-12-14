@@ -1,37 +1,48 @@
-# Direction artistique
+# Charte graphique — dérivée du logo de la Commune
 
-## Intention
+## Principe
 
-Un portail **institutionnel, sobre et chaleureux** : l'autorité d'une administration publique, la lumière et les matières de N'Djamena. Pas de gabarit générique : la composition s'inspire de la presse éditoriale (grands titres à empattements, colonnes, numérotation) et l'ornement est tiré de l'emblème de la Commune.
+Toute l'identité visuelle du portail découle du **logo officiel de la Commune de la Ville de N'Djamena** : ses couleurs, ses formes et ses symboles. Le site doit se lire comme le prolongement du sceau : institutionnel, net, moderne.
 
-## Palette
+## Couleurs (relevées sur le logo)
 
-| Couleur | Hex | Usage |
-| --- | --- | --- |
-| Bleu institutionnel | `#12345A` | Fonds forts, titres, navigation, boutons principaux |
-| Or sahélien | `#D6A642` | Accents, appels à l'action, filets, surtitres |
-| Ivoire | `#F8F7F2` | Fond général, chaleur du papier |
-| Gris clair | `#E9EDF1` | Séparations, surfaces secondaires |
-| Vert | `#287A58` | Espace citoyen, statuts « achevé », rappel du logo |
+| Rôle | Nom | Hex | Origine dans le logo | Usage |
+| --- | --- | --- | --- | --- |
+| Principale | Bleu Commune | `#124091` | Anneau du sceau, porte, inscriptions | Titres, navigation, boutons principaux, grands aplats (`royal-*`) |
+| Secondaire | Vert terre | `#21A039` | Terre sous la vague | Accents, surtitres, appels à l'action (`leaf-*`) |
+| Fond | Blanc / brume | `#FFFFFF` / `#F5F8FC` | Fond du sceau | Fonds de page et cartes (`mist`) |
+| Texte | Encre | `#0B1B33` | — | Texte courant (`ink`) |
+| Signalétique | Ambre | `#8A5300` sur `#FDF0D5` | — | **Uniquement** les mentions « contenu provisoire » (`amber-*`) |
 
-Les déclinaisons (`navy-50…950`, `gold-…`, etc.) sont définies dans `tailwind.config.ts`. Les associations texte/fond ont été choisies pour viser le niveau AA du WCAG (l'or est assombri — `gold-700` — pour le texte sur fond clair).
+Échelles complètes dans `tailwind.config.ts` (`royal-50…950`, `leaf-50…900`).
+
+Règles de contraste (WCAG AA) :
+- Texte blanc sur vert : utiliser `leaf-600` ou plus foncé (4,8:1). Le vert pur du logo (`#21A039`) ne porte pas de texte blanc de petite taille (3,4:1).
+- Texte vert sur fond clair : `leaf-700` (6,4:1).
+- Sur fond bleu foncé : `leaf-300` pour les accents (8:1).
+
+Les couleurs du drapeau tchadien n'apparaissent que dans le petit drapeau de la barre supérieure.
 
 ## Typographie
 
-- **Source Serif 4** (axe optique) pour les grands titres et citations : registre officiel, éditorial.
-- **Manrope** pour l'interface et le texte courant : lisible, contemporaine.
-- Surtitres en petites capitales espacées, précédés d'un filet or (`.eyebrow`).
+- **Times New Roman** pour l'ensemble du site (titres, texte, interface).
+- **Tinos** (métriquement identique, licence libre, auto-hébergée) prend le relais sur les appareils qui n'ont pas Times New Roman (Android, Linux) ; elle n'est téléchargée que dans ce cas.
+- Corps de base à 17 px (l'œil de Times est plus petit), grands titres en gras serré (`text-display`, `text-title`), citations en italique, surtitres en capitales espacées.
 
-## Motifs
+## Motifs issus du logo (`src/components/ui/Motifs.tsx`)
 
-- **Frise crénelée** (`components/ui/Crenel.tsx`) : reprend les tours de l'emblème communal ; elle ferme chaque bandeau photographique.
-- **Tissage en losanges** (`.bg-weave`) : trame discrète évoquant vannerie et textiles sahéliens, sur les fonds bleus.
-- **Étoile** : rappel du logo, utilisée comme ponctuation.
+- **La vague** (`Wave`) : la ligne d'eau qui sépare le sceau bleu de la terre verte. Elle ferme chaque bandeau de page et surplombe le pied de page, avec un liseré vert.
+- **L'étoile à quatre branches** (`Star`) : puce des surtitres, ponctuation des titres de colonnes.
+- **L'anneau du sceau** (`SealRings`) : cercles concentriques et étoiles latérales, en filigrane dans l'accueil, les bandeaux et le pied de page.
+- **Les fenêtres de la porte** (`.bg-weave`) : trame de points 3 × 3 en fond de section.
+- **Le halo bleu/vert** (`.bg-brand-glow`) : lumière diffuse aux couleurs du logo sur les fonds sombres.
 
-## Photographie
+## Composants
 
-Photographies réelles de N'Djamena (fleuve Chari, places, avenues, marchés, patrimoine), assombries par un voile bleu sur les bandeaux pour garantir la lisibilité. Chaque image est créditée (`src/config/images.ts`, page `/credits`).
+- En-tête transparent sur les bandeaux photo ; au défilement il devient une **capsule flottante** en verre dépoli.
+- Boutons en pilule : bleu (`btn-royal`), vert (`btn-leaf`), contour.
+- Cartes blanches arrondies, ombres bleutées légères, survol avec léger soulèvement.
 
 ## Mouvement
 
-Animations courtes et fonctionnelles : apparition au défilement, transitions de page, parallaxe légère sur l'accueil, compteurs, barre de progression de lecture, chargeur aux couleurs de la ville (une fois par session). Toutes sont neutralisées lorsque l'utilisateur a activé la réduction des animations.
+Apparitions au défilement, transitions de page, parallaxe de l'accueil, rotation lente de l'anneau du sceau à l'ouverture, compteurs animés. Tout est désactivé lorsque l'utilisateur demande la réduction des animations.

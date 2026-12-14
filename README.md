@@ -26,7 +26,7 @@ Site institutionnel de la Commune de la Ville de N'Djamena (Tchad) : présentati
 | Domaine | Choix |
 | --- | --- |
 | Framework | Next.js 15 (App Router, Server Components, Server Actions), React 19, TypeScript |
-| Style | Tailwind CSS 3, polices auto-hébergées (Manrope, Source Serif 4) |
+| Style | Tailwind CSS 3, charte dérivée du logo (bleu `#124091`, vert `#21A039`), police Times New Roman (repli Tinos auto-hébergé) |
 | Animations | Framer Motion — désactivées automatiquement si `prefers-reduced-motion` |
 | Données | PostgreSQL 14+ via Prisma 6 |
 | Authentification | Sessions JWT signées (jose) en cookie `httpOnly`, mots de passe bcrypt |

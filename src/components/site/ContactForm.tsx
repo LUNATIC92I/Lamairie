@@ -11,8 +11,8 @@ export function ContactForm({ services }: { services: string[] }) {
   if (state.ok)
     return (
       <div role="status" className="rounded-3xl bg-white p-10 text-center shadow-soft">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sahel text-white"><Check className="h-7 w-7" /></span>
-        <p className="mt-5 font-serif text-2xl text-navy">Message envoyé</p>
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-leaf text-white"><Check className="h-7 w-7" /></span>
+        <p className="mt-5 font-serif text-2xl text-royal">Message envoyé</p>
         <p className="mt-2 text-stone-700">Référence : <strong className="font-mono">{state.reference}</strong></p>
         <Link href={`/participation/suivi?ref=${state.reference}`} className="btn btn-outline mt-6">Suivre ma demande</Link>
       </div>
@@ -54,12 +54,12 @@ export function ContactForm({ services }: { services: string[] }) {
         {e.message && <p className="field-error">{e.message}</p>}
       </div>
       <label className="flex items-start gap-3 text-sm text-stone-700 md:col-span-2">
-        <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-[#12345A]" />
+        <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-[#124091]" />
         <span>J&apos;accepte que mes données soient utilisées pour traiter mon message (<Link href="/confidentialite" className="underline">confidentialité</Link>).</span>
       </label>
       {(e.consent || (state.message && !state.ok)) && <p className="field-error md:col-span-2" role="alert">{e.consent || state.message}</p>}
       <div className="md:col-span-2">
-        <button disabled={pending} className="btn btn-navy">{pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} Envoyer le message</button>
+        <button disabled={pending} className="btn btn-royal">{pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} Envoyer le message</button>
       </div>
     </form>
   );

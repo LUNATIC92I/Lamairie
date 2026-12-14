@@ -29,8 +29,8 @@ export function BeforeAfter({ before, after, alt, beforeLabel = "Avant", afterLa
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
         <Image src={before} alt={`${alt} — ${beforeLabel.toLowerCase()}`} fill sizes="(min-width:1024px) 60vw, 100vw" className="object-cover" />
       </div>
-      <span className="absolute left-4 top-4 rounded-full bg-navy-950/75 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur">{beforeLabel}</span>
-      <span className="absolute right-4 top-4 rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wider text-navy-950">{afterLabel}</span>
+      <span className="absolute left-4 top-4 rounded-full bg-royal-950/75 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur">{beforeLabel}</span>
+      <span className="absolute right-4 top-4 rounded-full bg-leaf px-3 py-1 text-xs font-bold uppercase tracking-wider text-royal-950">{afterLabel}</span>
       <div className="absolute inset-y-0 w-0.5 bg-white shadow-[0_0_20px_rgba(0,0,0,.4)]" style={{ left: `${pos}%` }} aria-hidden />
       <input
         type="range"
@@ -42,7 +42,7 @@ export function BeforeAfter({ before, after, alt, beforeLabel = "Avant", afterLa
         className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
       />
       <span
-        className="pointer-events-none absolute top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-navy text-white shadow-lift"
+        className="pointer-events-none absolute top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-royal text-white shadow-lift"
         style={{ left: `${pos}%` }}
         aria-hidden
       >

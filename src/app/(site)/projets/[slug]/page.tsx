@@ -61,33 +61,33 @@ export default async function ProjetPage({ params }: Props) {
             <Reveal className="prose-mairie"><Markdown source={p.description} /></Reveal>
             {p.beforeImage && p.afterImage && (
               <div className="mt-14">
-                <h2 className="mb-6 font-serif text-2xl font-semibold text-navy">Avant / après</h2>
+                <h2 className="mb-6 font-serif text-2xl font-semibold text-royal">Avant / après</h2>
                 <BeforeAfter before={p.beforeImage} after={p.afterImage} alt={p.title} />
               </div>
             )}
             {p.latitude != null && p.longitude != null && (
               <div className="mt-14">
-                <h2 className="mb-6 font-serif text-2xl font-semibold text-navy">Localisation</h2>
+                <h2 className="mb-6 font-serif text-2xl font-semibold text-royal">Localisation</h2>
                 <ProjectMap height={380} zoom={14} center={[p.latitude, p.longitude]} projects={[{ slug: p.slug, title: p.title, status: p.status, statusLabel: projectStatusLabels[p.status], color: projectStatusColors[p.status], category: p.category, latitude: p.latitude, longitude: p.longitude, location: p.location, progress: p.progress }]} />
               </div>
             )}
             <Link href="/projets" className="btn btn-outline mt-14"><ArrowLeft className="h-4 w-4" /> Tous les projets</Link>
           </article>
           <aside className="lg:col-span-4">
-            <Reveal className="space-y-6 rounded-3xl border border-navy/10 bg-white p-8 lg:sticky lg:top-32">
+            <Reveal className="space-y-6 rounded-3xl border border-royal/10 bg-white p-8 lg:sticky lg:top-32">
               <ProgressBar value={p.progress} />
-              <dl className="divide-y divide-navy/10">
+              <dl className="divide-y divide-royal/10">
                 {facts.map(({ Icon, label, value }) => (
                   <div key={label} className="flex gap-4 py-4">
-                    <Icon className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" />
+                    <Icon className="mt-0.5 h-5 w-5 shrink-0 text-leaf-600" />
                     <div>
                       <dt className="text-xs font-bold uppercase tracking-wider text-stone-500">{label}</dt>
-                      <dd className="mt-1 font-semibold text-navy">{value}</dd>
+                      <dd className="mt-1 font-semibold text-royal">{value}</dd>
                     </div>
                   </div>
                 ))}
               </dl>
-              <Link href={`/participation?type=SUGGESTION&service=${encodeURIComponent("Projet : " + p.title)}`} className="btn btn-navy w-full">Donner mon avis sur ce projet</Link>
+              <Link href={`/participation?type=SUGGESTION&service=${encodeURIComponent("Projet : " + p.title)}`} className="btn btn-royal w-full">Donner mon avis sur ce projet</Link>
             </Reveal>
           </aside>
         </div>

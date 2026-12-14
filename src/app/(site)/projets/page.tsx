@@ -100,12 +100,12 @@ export default async function ProjetsPage() {
                   <BeforeAfter before={p.beforeImage!} after={p.afterImage!} alt={p.title} />
                   <div className="mt-5 flex items-start justify-between gap-6">
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-label text-gold-700">{projectCategoryLabels[p.category]}</p>
-                      <h3 className="mt-1 text-lg font-bold text-navy">{p.title}</h3>
+                      <p className="text-xs font-bold uppercase tracking-label text-leaf-700">{projectCategoryLabels[p.category]}</p>
+                      <h3 className="mt-1 text-lg font-bold text-royal">{p.title}</h3>
                     </div>
                     <Link href={`/projets/${p.slug}`} className="btn btn-outline shrink-0 !py-2.5">Fiche</Link>
                   </div>
-                  {p.isPlaceholder && <p className="mt-2 text-xs text-gold-700">Visuels de démonstration — à remplacer par les photographies du chantier.</p>}
+                  {p.isPlaceholder && <p className="mt-2 text-xs text-amber-700">Visuels de démonstration — à remplacer par les photographies du chantier.</p>}
                 </StaggerItem>
               ))}
             </Stagger>

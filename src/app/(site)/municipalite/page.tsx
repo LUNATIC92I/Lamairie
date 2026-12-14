@@ -9,7 +9,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Parallax } from "@/components/motion/Parallax";
 import { PlaceholderNotice } from "@/components/ui/Placeholder";
-import { Star } from "@/components/ui/Crenel";
+import { Star } from "@/components/ui/Motifs";
 import { photos } from "@/config/images";
 import { getOrgUnits } from "@/lib/queries";
 import { districts } from "@/config/site";
@@ -58,7 +58,7 @@ export default async function MunicipalitePage() {
       >
         <nav aria-label="Sommaire de la page" className="mt-10 flex flex-wrap gap-2">
           {[["#presentation", "Présentation"], ["#historique", "Historique"], ["#missions", "Missions"], ["#organisation", "Organisation"], ["#conseil", "Conseil municipal"], ["#directions", "Directions"]].map(([h, l]) => (
-            <a key={h} href={h} className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/80 transition hover:border-gold hover:text-white">{l}</a>
+            <a key={h} href={h} className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/80 transition hover:border-leaf hover:text-white">{l}</a>
           ))}
         </nav>
       </PageHero>
@@ -70,7 +70,7 @@ export default async function MunicipalitePage() {
             <SectionHeading eyebrow="Présentation" title="Une collectivité de plein exercice, au cœur de la capitale." />
           </div>
           <Reveal delay={0.1} className="space-y-6 text-lg leading-relaxed text-stone-700 lg:col-span-6 lg:col-start-7">
-            <p className="font-serif text-2xl leading-snug text-navy">
+            <p className="font-serif text-2xl leading-snug text-royal">
               Située au confluent du Chari et du Logone, face à la ville camerounaise de Kousséri, N&apos;Djamena est la
               capitale politique, administrative et économique de la République du Tchad.
             </p>
@@ -89,7 +89,7 @@ export default async function MunicipalitePage() {
       </section>
 
       {/* HISTORIQUE */}
-      <section id="historique" className="relative overflow-hidden bg-navy-950 py-24 text-white md:py-32">
+      <section id="historique" className="relative overflow-hidden bg-royal-950 py-24 text-white md:py-32">
         <div className="absolute inset-0 bg-weave-light opacity-40" aria-hidden />
         <div className="container relative grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -104,13 +104,13 @@ export default async function MunicipalitePage() {
             </div>
           </div>
           <ol className="relative lg:col-span-7 lg:col-start-6">
-            <span className="absolute bottom-2 left-[7px] top-2 w-px bg-gradient-to-b from-gold via-gold/40 to-transparent" aria-hidden />
+            <span className="absolute bottom-2 left-[7px] top-2 w-px bg-gradient-to-b from-leaf via-leaf/40 to-transparent" aria-hidden />
             {timeline.map((t, i) => (
               <Reveal as="li" key={t.year} delay={i * 0.05} className="relative pb-14 pl-12 last:pb-0">
-                <span className="absolute left-0 top-2 flex h-[15px] w-[15px] items-center justify-center rounded-full border border-gold bg-navy-950" aria-hidden>
-                  <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+                <span className="absolute left-0 top-2 flex h-[15px] w-[15px] items-center justify-center rounded-full border border-leaf bg-royal-950" aria-hidden>
+                  <span className="h-1.5 w-1.5 rounded-full bg-leaf" />
                 </span>
-                <p className="font-serif text-5xl font-semibold text-gold-300 md:text-6xl">{t.year}</p>
+                <p className="font-serif text-5xl font-semibold text-leaf-300 md:text-6xl">{t.year}</p>
                 <h3 className="mt-3 text-xl font-bold text-white">{t.title}</h3>
                 <p className="mt-2 max-w-xl leading-relaxed text-white/70">{t.text}</p>
               </Reveal>
@@ -131,11 +131,11 @@ export default async function MunicipalitePage() {
             align="split"
             intro="Les compétences de la Commune couvrent l'essentiel de la vie quotidienne : de l'acte de naissance à l'entretien de la rue."
           />
-          <Stagger className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-navy/10 bg-navy/10 sm:grid-cols-2 lg:grid-cols-4">
+          <Stagger className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-royal/10 bg-royal/10 sm:grid-cols-2 lg:grid-cols-4">
             {missions.map(({ Icon, title, text }) => (
-              <StaggerItem key={title} className="group bg-ivory p-8 transition-colors duration-500 hover:bg-white">
-                <Icon className="h-8 w-8 text-gold-600 transition-transform duration-500 group-hover:-translate-y-1" strokeWidth={1.5} />
-                <h3 className="mt-8 text-lg font-bold text-navy">{title}</h3>
+              <StaggerItem key={title} className="group bg-mist p-8 transition-colors duration-500 hover:bg-white">
+                <Icon className="h-8 w-8 text-leaf-600 transition-transform duration-500 group-hover:-translate-y-1" strokeWidth={1.5} />
+                <h3 className="mt-8 text-lg font-bold text-royal">{title}</h3>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-stone-700">{text}</p>
               </StaggerItem>
             ))}
@@ -154,32 +154,32 @@ export default async function MunicipalitePage() {
               { Icon: Network, k: "Servir", title: "L'administration", text: "Le Secrétariat général coordonne les directions techniques et les dix mairies d'arrondissement.", href: "/municipalite/organigramme" },
             ].map(({ Icon, k, title, text, href }, i) => (
               <Reveal key={title} delay={i * 0.08}>
-                <Link href={href} className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-navy/10 p-8 transition duration-500 hover:-translate-y-1 hover:border-navy hover:shadow-lift md:p-10">
-                  <span className="absolute -right-6 -top-6 font-serif text-[9rem] font-semibold leading-none text-navy/[0.04]">{i + 1}</span>
-                  <Icon className="h-9 w-9 text-navy" strokeWidth={1.4} />
-                  <p className="mt-10 text-xs font-bold uppercase tracking-label text-gold-700">{k}</p>
-                  <h3 className="mt-2 font-serif text-2xl font-semibold text-navy">{title}</h3>
+                <Link href={href} className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-royal/10 p-8 transition duration-500 hover:-translate-y-1 hover:border-royal hover:shadow-lift md:p-10">
+                  <span className="absolute -right-6 -top-6 font-serif text-[9rem] font-semibold leading-none text-royal/[0.04]">{i + 1}</span>
+                  <Icon className="h-9 w-9 text-royal" strokeWidth={1.4} />
+                  <p className="mt-10 text-xs font-bold uppercase tracking-label text-leaf-700">{k}</p>
+                  <h3 className="mt-2 font-serif text-2xl font-semibold text-royal">{title}</h3>
                   <p className="mt-3 flex-1 leading-relaxed text-stone-700">{text}</p>
-                  <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-navy">En savoir plus <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+                  <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-royal">En savoir plus <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
                 </Link>
               </Reveal>
             ))}
           </div>
 
-          <Reveal className="mt-16 rounded-3xl bg-ivory p-8 md:p-12">
+          <Reveal className="mt-16 rounded-3xl bg-mist p-8 md:p-12">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
                 <p className="eyebrow">Proximité</p>
-                <h3 className="mt-3 font-serif text-3xl font-semibold text-navy">Dix mairies d&apos;arrondissement</h3>
+                <h3 className="mt-3 font-serif text-3xl font-semibold text-royal">Dix mairies d&apos;arrondissement</h3>
                 <p className="mt-2 max-w-xl text-stone-700">Les démarches courantes d&apos;état civil s&apos;effectuent auprès de la mairie de votre arrondissement de résidence.</p>
               </div>
               <Link href="/municipalite/organigramme" className="btn btn-outline">Voir l&apos;organigramme complet</Link>
             </div>
             <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-5">
               {districts.map((d, i) => (
-                <li key={d} className="flex items-center gap-3 rounded-xl border border-navy/10 bg-white px-4 py-3.5">
-                  <span className="font-serif text-2xl font-semibold text-gold-600">{i + 1}</span>
-                  <span className="text-sm font-semibold leading-tight text-navy">{d.replace(/^\d+(er|e) /, "")}</span>
+                <li key={d} className="flex items-center gap-3 rounded-xl border border-royal/10 bg-white px-4 py-3.5">
+                  <span className="font-serif text-2xl font-semibold text-leaf-600">{i + 1}</span>
+                  <span className="text-sm font-semibold leading-tight text-royal">{d.replace(/^\d+(er|e) /, "")}</span>
                 </li>
               ))}
             </ul>
@@ -194,10 +194,10 @@ export default async function MunicipalitePage() {
             <div className="relative aspect-[5/4] overflow-hidden rounded-3xl">
               <Image src={photos.nation.src} alt={photos.nation.alt} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
             </div>
-            <div className="absolute -bottom-8 right-6 max-w-xs rounded-2xl bg-navy p-6 text-white shadow-lift">
-              <ScrollText className="h-6 w-6 text-gold" />
+            <div className="absolute -bottom-8 right-6 max-w-xs rounded-2xl bg-royal p-6 text-white shadow-lift">
+              <ScrollText className="h-6 w-6 text-leaf" />
               <p className="mt-3 text-sm leading-relaxed text-white/80">Les délibérations adoptées sont publiées dans la rubrique Publications.</p>
-              <Link href="/publications?type=DELIBERATION" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-gold-300">Consulter <ArrowRight className="h-3.5 w-3.5" /></Link>
+              <Link href="/publications?type=DELIBERATION" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-leaf-300">Consulter <ArrowRight className="h-3.5 w-3.5" /></Link>
             </div>
           </Reveal>
           <div className="lg:col-span-5 lg:col-start-8">
@@ -209,7 +209,7 @@ export default async function MunicipalitePage() {
               </p>
               <ul className="space-y-3 text-base">
                 {["Vote du budget primitif et du compte administratif", "Adoption des délibérations et règlements municipaux", "Création des commissions thématiques", "Contrôle de l'action de l'exécutif"].map((x) => (
-                  <li key={x} className="flex gap-3"><Star className="mt-1.5 shrink-0 text-gold" size={12} />{x}</li>
+                  <li key={x} className="flex gap-3"><Star className="mt-1.5 shrink-0 text-leaf" size={12} />{x}</li>
                 ))}
               </ul>
             </Reveal>
@@ -225,12 +225,12 @@ export default async function MunicipalitePage() {
       <section id="directions" className="section bg-white">
         <div className="container">
           <SectionHeading eyebrow="Directions & services" title="L'administration municipale." align="split"
-            intro={<Link href="/municipalite/organigramme" className="btn btn-navy">Organigramme interactif <ArrowRight className="btn-arrow h-4 w-4" /></Link>} />
-          <Stagger as="ul" className="mt-14 divide-y divide-navy/10 border-y border-navy/10">
+            intro={<Link href="/municipalite/organigramme" className="btn btn-royal">Organigramme interactif <ArrowRight className="btn-arrow h-4 w-4" /></Link>} />
+          <Stagger as="ul" className="mt-14 divide-y divide-royal/10 border-y border-royal/10">
             {directions.map((d, i) => (
               <StaggerItem as="li" key={d.id} className="group grid gap-3 py-7 transition-colors md:grid-cols-12 md:items-baseline">
-                <span className="font-serif text-xl text-gold-600 md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="text-lg font-bold text-navy md:col-span-4">{d.name}</h3>
+                <span className="font-serif text-xl text-leaf-600 md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="text-lg font-bold text-royal md:col-span-4">{d.name}</h3>
                 <p className="text-stone-700 md:col-span-5">{d.description}</p>
                 <p className="text-sm text-stone-500 md:col-span-2 md:text-right">{d.headName || "Responsable à préciser"}</p>
               </StaggerItem>

@@ -23,10 +23,10 @@ function DesktopItem({ item, pathname, solid }: { item: NavItem; pathname: strin
   const active = isActive(pathname, item.href);
   const base = cn(
     "relative flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.84rem] 2xl:px-3 2xl:text-[0.86rem] font-semibold transition-colors",
-    solid ? "text-navy hover:bg-navy/5" : "text-white/90 hover:bg-white/10 hover:text-white",
+    solid ? "text-royal hover:bg-royal/5" : "text-white/90 hover:bg-white/10 hover:text-white",
   );
   const indicator = active && (
-    <motion.span layoutId="nav-active" className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-gold" transition={{ type: "spring", stiffness: 400, damping: 34 }} />
+    <motion.span layoutId="nav-active" className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-leaf" transition={{ type: "spring", stiffness: 400, damping: 34 }} />
   );
 
   if (!item.children) {
@@ -55,7 +55,7 @@ function DesktopItem({ item, pathname, solid }: { item: NavItem; pathname: strin
           aria-expanded={open}
           aria-label={`Ouvrir le sous-menu ${item.label}`}
           onClick={() => setOpen((o) => !o)}
-          className={cn("rounded-full p-1", solid ? "text-navy/60" : "text-white/60")}
+          className={cn("rounded-full p-1", solid ? "text-royal/60" : "text-white/60")}
         >
           <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-300", open && "rotate-180")} />
         </button>
@@ -77,13 +77,13 @@ function DesktopItem({ item, pathname, solid }: { item: NavItem; pathname: strin
                   <Link
                     href={c.href}
                     onClick={() => setOpen(false)}
-                    className="group flex items-start justify-between gap-3 rounded-xl px-4 py-3 transition-colors hover:bg-ivory"
+                    className="group flex items-start justify-between gap-3 rounded-xl px-4 py-3 transition-colors hover:bg-mist"
                   >
                     <span>
-                      <span className="block text-sm font-semibold text-navy">{c.label}</span>
+                      <span className="block text-sm font-semibold text-royal">{c.label}</span>
                       {c.description && <span className="mt-0.5 block text-xs text-stone-500">{c.description}</span>}
                     </span>
-                    <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-gold-600 opacity-0 transition group-hover:opacity-100" />
+                    <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-leaf-600 opacity-0 transition group-hover:opacity-100" />
                   </Link>
                 </motion.li>
               ))}
@@ -116,7 +116,7 @@ function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () =>
       {open && (
         <>
           <motion.div
-            className="fixed inset-0 z-[80] bg-navy-950/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[80] bg-royal-950/60 backdrop-blur-sm"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={onClose}
             aria-hidden
@@ -126,7 +126,7 @@ function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () =>
             role="dialog"
             aria-modal="true"
             aria-label="Menu principal"
-            className="fixed inset-y-0 right-0 z-[90] flex w-full max-w-[420px] flex-col bg-navy-950 text-white shadow-2xl"
+            className="fixed inset-y-0 right-0 z-[90] flex w-full max-w-[420px] flex-col bg-royal-950 text-white shadow-2xl"
             initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
             transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
           >
@@ -153,7 +153,7 @@ function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () =>
                       <Link
                         href={item.href}
                         onClick={onClose}
-                        className={cn("flex-1 px-3 py-4 font-serif text-[1.35rem]", isActive(pathname, item.href) ? "text-gold-300" : "text-white")}
+                        className={cn("flex-1 px-3 py-4 font-serif text-[1.35rem]", isActive(pathname, item.href) ? "text-leaf-300" : "text-white")}
                       >
                         {item.label}
                       </Link>
@@ -192,7 +192,7 @@ function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () =>
               </ul>
             </nav>
             <div className="grid gap-2 border-t border-white/10 p-5">
-              <Link href="/participation" onClick={onClose} className="btn btn-gold w-full">
+              <Link href="/participation" onClick={onClose} className="btn btn-leaf w-full">
                 <Megaphone className="h-4 w-4" /> Signaler un problème
               </Link>
               <Link href="/participation/suivi" onClick={onClose} className="btn btn-ghost-light w-full">
@@ -224,13 +224,12 @@ export function Header() {
 
   return (
     <>
-      <a href="#contenu" className="sr-only z-[100] rounded bg-gold px-4 py-2 font-semibold text-navy focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+      <a href="#contenu" className="sr-only z-[100] rounded bg-leaf px-4 py-2 font-semibold text-royal focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         Aller au contenu principal
       </a>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-[60] transition-[background-color,box-shadow,backdrop-filter] duration-500",
-          solid ? "bg-ivory/90 shadow-[0_1px_0_rgba(18,52,90,.08),0_12px_32px_-24px_rgba(18,52,90,.45)] backdrop-blur-xl" : "bg-transparent",
+          "fixed inset-x-0 top-0 z-[60] bg-transparent",
         )}
       >
         <div
@@ -253,8 +252,17 @@ export function Header() {
             </ul>
           </div>
         </div>
-        <div className="container flex h-[var(--header-h)] items-center justify-between gap-4">
-          <Logo light={!solid} size={50} />
+        {/* Au défilement, la barre devient une capsule flottante (verre dépoli) */}
+        <div className={cn("container transition-[padding] duration-500", solid && "pt-3")}>
+        <div
+          className={cn(
+            "flex items-center justify-between gap-4 rounded-full border transition-all duration-500",
+            solid
+              ? "h-[68px] border-royal/10 bg-white/85 pl-3 pr-2 shadow-[0_18px_40px_-22px_rgba(18,64,145,.55)] backdrop-blur-xl"
+              : "h-[var(--header-h)] border-transparent bg-transparent",
+          )}
+        >
+          <Logo light={!solid} size={solid ? 46 : 52} />
           <nav aria-label="Navigation principale" className="hidden xl:block">
             <ul className="flex items-center gap-0.5">
               {mainNav.map((item) => <DesktopItem key={item.href} item={item} pathname={pathname} solid={solid} />)}
@@ -264,22 +272,23 @@ export function Header() {
             <Link
               href="/services"
               aria-label="Rechercher un service"
-              className={cn("hidden rounded-full p-2.5 transition sm:inline-flex", solid ? "text-navy hover:bg-navy/5" : "text-white hover:bg-white/10")}
+              className={cn("hidden rounded-full p-2.5 transition sm:inline-flex", solid ? "text-royal hover:bg-royal/5" : "text-white hover:bg-white/10")}
             >
               <Search className="h-[18px] w-[18px]" />
             </Link>
-            <Link href="/participation" className="btn btn-gold hidden !px-5 !py-2.5 md:inline-flex">
+            <Link href="/participation" className="btn btn-leaf hidden !px-5 !py-2.5 md:inline-flex">
               <Megaphone className="h-4 w-4" /> Signaler
             </Link>
             <button
               onClick={() => setMobileOpen(true)}
-              className={cn("rounded-full p-2.5 transition xl:hidden", solid ? "text-navy hover:bg-navy/5" : "text-white hover:bg-white/10")}
+              className={cn("rounded-full p-2.5 transition xl:hidden", solid ? "text-royal hover:bg-royal/5" : "text-white hover:bg-white/10")}
               aria-label="Ouvrir le menu"
               aria-expanded={mobileOpen}
             >
               <Menu className="h-6 w-6" />
             </button>
           </div>
+        </div>
         </div>
       </header>
       <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} pathname={pathname} />

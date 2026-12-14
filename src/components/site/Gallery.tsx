@@ -38,7 +38,7 @@ export function Gallery({ items, categories }: { items: GalleryItem[]; categorie
       <div className="scrollbar-none -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:justify-center md:px-0" role="group" aria-label="Catégories de la galerie">
         {[{ value: "", label: "Toutes les images" }, ...categories].map((c) => (
           <button key={c.value} onClick={() => setCat(c.value)} aria-pressed={cat === c.value}
-            className={cn("shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition", cat === c.value ? "border-navy bg-navy text-white" : "border-navy/15 bg-white text-navy hover:border-navy")}>
+            className={cn("shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition", cat === c.value ? "border-royal bg-royal text-white" : "border-royal/15 bg-white text-royal hover:border-royal")}>
             {c.label}
           </button>
         ))}
@@ -57,12 +57,12 @@ export function Gallery({ items, categories }: { items: GalleryItem[]; categorie
                   sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
                   className="h-auto w-full transition duration-700 group-hover:scale-[1.04]"
                 />
-                <span className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/0 to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
+                <span className="absolute inset-0 bg-gradient-to-t from-royal-950/80 via-royal-950/0 to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
                 <span className="absolute inset-x-5 bottom-5 translate-y-3 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                   <span className="block font-semibold text-white">{img.title}</span>
                   {img.credit && <span className="text-xs text-white/70">© {img.credit}</span>}
                 </span>
-                <Expand className="absolute right-4 top-4 h-9 w-9 rounded-full bg-white/90 p-2.5 text-navy opacity-0 transition group-hover:opacity-100" />
+                <Expand className="absolute right-4 top-4 h-9 w-9 rounded-full bg-white/90 p-2.5 text-royal opacity-0 transition group-hover:opacity-100" />
               </button>
             </motion.li>
           ))}
@@ -75,7 +75,7 @@ export function Gallery({ items, categories }: { items: GalleryItem[]; categorie
             role="dialog"
             aria-modal="true"
             aria-label={current.title}
-            className="fixed inset-0 z-[100] flex flex-col bg-navy-950/97 backdrop-blur"
+            className="fixed inset-0 z-[100] flex flex-col bg-royal-950/97 backdrop-blur"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           >
             <div className="flex items-center justify-between px-5 py-4 text-white">
@@ -99,8 +99,8 @@ export function Gallery({ items, categories }: { items: GalleryItem[]; categorie
                   <Image src={current.url} alt={current.title} fill sizes="100vw" className="object-contain" priority />
                 </motion.div>
               </AnimatePresence>
-              <button onClick={() => go(-1)} className="absolute left-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-white/10 p-3 text-white transition hover:bg-gold hover:text-navy-950 md:block" aria-label="Image précédente"><ChevronLeft className="h-6 w-6" /></button>
-              <button onClick={() => go(1)} className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-white/10 p-3 text-white transition hover:bg-gold hover:text-navy-950 md:block" aria-label="Image suivante"><ChevronRight className="h-6 w-6" /></button>
+              <button onClick={() => go(-1)} className="absolute left-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-white/10 p-3 text-white transition hover:bg-leaf hover:text-royal-950 md:block" aria-label="Image précédente"><ChevronLeft className="h-6 w-6" /></button>
+              <button onClick={() => go(1)} className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-white/10 p-3 text-white transition hover:bg-leaf hover:text-royal-950 md:block" aria-label="Image suivante"><ChevronRight className="h-6 w-6" /></button>
             </div>
             <div className="px-5 py-5 text-center text-white">
               <p className="font-serif text-xl">{current.title}</p>

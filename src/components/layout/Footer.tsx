@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube, Clock } from "lucide-react";
 import { brand } from "@/config/site";
 import { getSiteSettings } from "@/lib/settings";
-import { Crenel, Star } from "@/components/ui/Crenel";
+import { SealRings, Wave, Star } from "@/components/ui/Motifs";
 import { NewsletterForm } from "@/components/site/NewsletterForm";
 import { PlaceholderTag } from "@/components/ui/Placeholder";
 
@@ -59,10 +59,15 @@ export async function Footer() {
   ];
 
   return (
-    <footer className="relative mt-auto overflow-hidden bg-navy-950 text-white">
-      <Crenel className="absolute inset-x-0 top-0 rotate-180" color="#F8F7F2" />
-      <div className="absolute inset-0 bg-weave-light opacity-40" aria-hidden />
-      <div className="container relative pt-20">
+    <footer className="relative mt-auto bg-royal-950 text-white">
+      {/* La vague du logo surplombe le pied de page, quelle que soit la couleur de la section précédente */}
+      <Wave className="absolute inset-x-0 bottom-[calc(100%-1px)]" color="#0A2154" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <div className="absolute inset-0 bg-weave-light opacity-40" />
+        <div className="absolute inset-0 bg-brand-glow opacity-50" />
+        <SealRings className="absolute -bottom-64 -left-48 h-[640px] w-[640px] text-white/[0.06]" />
+      </div>
+      <div className="container relative pt-14">
         {/* Bandeau newsletter */}
         <div className="grid gap-10 border-b border-white/10 pb-14 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
@@ -86,20 +91,20 @@ export async function Footer() {
               <div>
                 <p className="font-serif text-xl font-semibold">{brand.name}</p>
                 <p className="text-sm text-white/60">{brand.officialName}</p>
-                <p className="mt-1 text-sm text-gold-300" lang="ar" dir="rtl">{brand.arabicName}</p>
+                <p className="mt-1 text-sm text-leaf-300" lang="ar" dir="rtl">{brand.arabicName}</p>
               </div>
             </div>
             <address className="mt-8 space-y-3.5 text-sm not-italic text-white/75">
-              {site.isPlaceholder && <PlaceholderTag label="Coordonnées provisoires" className="!border-gold-300/50 !bg-gold/10 !text-gold-300" />}
-              <p className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{site.address}<br />{site.postalBox}</p>
-              <p className="flex gap-3"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" /><a href={`tel:${site.phone.replace(/\s/g, "")}`} className="link-underline">{site.phone}</a></p>
-              <p className="flex gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" /><a href={`mailto:${site.email}`} className="link-underline">{site.email}</a></p>
-              <p className="flex gap-3"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{site.hours}</p>
+              {site.isPlaceholder && <PlaceholderTag label="Coordonnées provisoires" className="!border-amber-100/50 !bg-amber-100/10 !text-amber-100" />}
+              <p className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />{site.address}<br />{site.postalBox}</p>
+              <p className="flex gap-3"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-leaf" /><a href={`tel:${site.phone.replace(/\s/g, "")}`} className="link-underline">{site.phone}</a></p>
+              <p className="flex gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-leaf" /><a href={`mailto:${site.email}`} className="link-underline">{site.email}</a></p>
+              <p className="flex gap-3"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />{site.hours}</p>
             </address>
           </div>
           {columns.map((col) => (
             <div key={col.title} className="lg:col-span-2 lg:first-of-type:col-start-6">
-              <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-label text-gold-300">
+              <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-label text-leaf-300">
                 <Star size={10} /> {col.title}
               </h3>
               <ul className="mt-5 space-y-3 text-sm">
@@ -112,14 +117,14 @@ export async function Footer() {
             </div>
           ))}
           <div className="lg:col-span-2">
-            <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-label text-gold-300">
+            <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-label text-leaf-300">
               <Star size={10} /> Suivez-nous
             </h3>
             <ul className="mt-5 flex flex-wrap gap-2">
               {socials.map(({ href, label, Icon }) => (
                 <li key={label}>
                   {href ? (
-                    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 transition hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-navy-950">
+                    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 transition hover:-translate-y-0.5 hover:border-leaf hover:bg-leaf hover:text-royal-950">
                       <Icon className="h-4 w-4" />
                     </a>
                   ) : (

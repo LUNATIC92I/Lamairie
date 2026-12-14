@@ -10,7 +10,7 @@ export function NewsletterForm() {
 
   if (state.ok)
     return (
-      <p role="status" className="flex items-center gap-3 rounded-2xl border border-sahel/40 bg-sahel/15 px-5 py-4 text-sm text-white">
+      <p role="status" className="flex items-center gap-3 rounded-2xl border border-leaf/40 bg-leaf/15 px-5 py-4 text-sm text-white">
         <Check className="h-5 w-5 text-[#7FD1AE]" /> {state.message}
       </p>
     );
@@ -31,12 +31,12 @@ export function NewsletterForm() {
           className="min-w-0 flex-1 bg-transparent px-4 py-3 text-white placeholder:text-white/45 focus:outline-none"
         />
         <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-        <button type="submit" disabled={pending} className="btn btn-gold">
+        <button type="submit" disabled={pending} className="btn btn-leaf">
           {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <>S&apos;inscrire <ArrowRight className="btn-arrow h-4 w-4" /></>}
         </button>
       </div>
       <label className="flex items-start gap-2.5 px-2 text-xs text-white/60">
-        <input type="checkbox" name="consent" className="mt-0.5 accent-[#D6A642]" />
+        <input type="checkbox" name="consent" className="mt-0.5 accent-[#21A039]" />
         <span>
           J&apos;accepte de recevoir la lettre d&apos;information de la Mairie. Désinscription possible à tout moment —{" "}
           <Link href="/confidentialite" className="underline underline-offset-2">politique de confidentialité</Link>.

@@ -12,8 +12,8 @@ export default async function MaireAdmin() {
       <AdminHeader title="Page du Maire" description="Portrait, biographie, parcours, vision et message à la population. Les discours se publient dans Actualités (catégorie « Discours »)." />
       <ActionForm action={saveMayorSettings}>
         <div className="grid gap-5 md:grid-cols-2">
-          <label className="flex items-center gap-3 rounded-xl bg-gold-100/60 p-4 text-sm font-semibold text-navy md:col-span-2">
-            <input type="checkbox" name="isPlaceholder" defaultChecked={m.isPlaceholder} className="h-5 w-5 accent-[#12345A]" />
+          <label className="flex items-center gap-3 rounded-xl bg-leaf-100/60 p-4 text-sm font-semibold text-royal md:col-span-2">
+            <input type="checkbox" name="isPlaceholder" defaultChecked={m.isPlaceholder} className="h-5 w-5 accent-[#124091]" />
             Informations provisoires (afficher la mention « en attente de validation »)
           </label>
           <F label="Nom complet" name="name" defaultValue={m.name} half required />
@@ -25,7 +25,7 @@ export default async function MaireAdmin() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {m.portrait && <img src={m.portrait} alt="" className="h-24 w-20 rounded-lg object-cover" />}
-              <input type="file" name="portrait__file" accept="image/jpeg,image/png,image/webp" className="text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-navy file:px-4 file:py-2 file:font-semibold file:text-white" />
+              <input type="file" name="portrait__file" accept="image/jpeg,image/png,image/webp" className="text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-royal file:px-4 file:py-2 file:font-semibold file:text-white" />
               <input id="portrait" name="portrait" defaultValue={m.portrait} placeholder="/media/… (optionnel)" className="field !py-2 text-sm sm:max-w-xs" />
               {m.portrait && <label className="text-xs"><input type="checkbox" name="portrait__remove" /> Retirer</label>}
             </div>

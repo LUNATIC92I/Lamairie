@@ -16,7 +16,7 @@ export function LoginForm() {
         <input id="password" name="password" type="password" autoComplete="current-password" required className="field" />
       </div>
       {state.message && <p role="alert" className="rounded-lg bg-[#A64B3C]/10 px-3 py-2 text-sm text-[#A64B3C]">{state.message}</p>}
-      <button disabled={pending} className="btn btn-navy w-full">{pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <LogIn className="h-4 w-4" />} Se connecter</button>
+      <button disabled={pending} className="btn btn-royal w-full">{pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <LogIn className="h-4 w-4" />} Se connecter</button>
     </form>
   );
 }

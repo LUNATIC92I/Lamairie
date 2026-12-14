@@ -25,10 +25,10 @@ export default async function Page() {
         <div className="container grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {[...mainNav, ...extra].map((s) => (
             <div key={s.label + s.href}>
-              <h2 className="font-serif text-xl font-semibold"><Link href={s.href} className="link-underline text-navy">{s.label}</Link></h2>
+              <h2 className="font-serif text-xl font-semibold"><Link href={s.href} className="link-underline text-royal">{s.label}</Link></h2>
               {s.children && (
-                <ul className="mt-3 space-y-2 border-l border-gold/50 pl-4 text-sm">
-                  {s.children.map((c) => <li key={c.href + c.label}><Link href={c.href} className="text-stone-700 hover:text-navy">{c.label}</Link></li>)}
+                <ul className="mt-3 space-y-2 border-l border-leaf/50 pl-4 text-sm">
+                  {s.children.map((c) => <li key={c.href + c.label}><Link href={c.href} className="text-stone-700 hover:text-royal">{c.label}</Link></li>)}
                 </ul>
               )}
             </div>

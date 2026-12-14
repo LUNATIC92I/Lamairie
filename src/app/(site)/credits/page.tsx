@@ -13,12 +13,12 @@ export default function Page() {
         <div className="container">
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {allPhotos.map((p) => (
-              <li key={p.src} className="overflow-hidden rounded-2xl border border-navy/10 bg-white">
+              <li key={p.src} className="overflow-hidden rounded-2xl border border-royal/10 bg-white">
                 <div className="relative aspect-[3/2]"><Image src={p.src} alt={p.alt} fill sizes="(min-width:1024px) 30vw, 50vw" className="object-cover" /></div>
                 <div className="p-5 text-sm">
-                  <p className="font-semibold text-navy">{p.caption}</p>
+                  <p className="font-semibold text-royal">{p.caption}</p>
                   <p className="mt-1 text-stone-700">© {p.credit} — {p.license}</p>
-                  <a href={p.source} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs text-navy underline decoration-gold underline-offset-2">Source et licence</a>
+                  <a href={p.source} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs text-royal underline decoration-leaf underline-offset-2">Source et licence</a>
                 </div>
               </li>
             ))}

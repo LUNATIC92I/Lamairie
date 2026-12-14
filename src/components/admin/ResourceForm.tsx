@@ -16,12 +16,12 @@ function FileField({ f, value, error }: { f: Field; value: string; error?: strin
     <div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
         {f.type === "image" ? (
-          <div className="flex h-28 w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-navy/20 bg-ivory">
+          <div className="flex h-28 w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-royal/20 bg-mist">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {preview ? <img src={preview} alt="" className="h-full w-full object-cover" /> : <Upload className="h-6 w-6 text-navy/30" />}
+            {preview ? <img src={preview} alt="" className="h-full w-full object-cover" /> : <Upload className="h-6 w-6 text-royal/30" />}
           </div>
         ) : (
-          <div className="flex h-28 w-24 shrink-0 items-center justify-center rounded-xl border border-dashed border-navy/20 bg-ivory"><FileText className="h-7 w-7 text-navy/40" /></div>
+          <div className="flex h-28 w-24 shrink-0 items-center justify-center rounded-xl border border-dashed border-royal/20 bg-mist"><FileText className="h-7 w-7 text-royal/40" /></div>
         )}
         <div className="flex-1 space-y-2">
           <input
@@ -29,11 +29,11 @@ function FileField({ f, value, error }: { f: Field; value: string; error?: strin
             name={`${f.name}__file`}
             accept={f.type === "image" ? "image/jpeg,image/png,image/webp,image/avif" : "application/pdf"}
             onChange={(e) => { const file = e.target.files?.[0]; if (file && f.type === "image") setPreview(URL.createObjectURL(file)); }}
-            className="block w-full text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-navy file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-navy-700"
+            className="block w-full text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-royal file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-royal-700"
           />
           <input name={f.name} value={url} onChange={(e) => { setUrl(e.target.value); setPreview(e.target.value || null); }} placeholder="… ou adresse d'un fichier existant (/images/…, /media/…)" className="field !py-2 text-sm" />
           {value && <label className="flex items-center gap-2 text-xs text-stone-700"><input type="checkbox" name={`${f.name}__remove`} /> Retirer le fichier actuel</label>}
-          {f.type === "pdf" && value && <a href={value} target="_blank" className="text-xs text-navy underline">Ouvrir le document actuel</a>}
+          {f.type === "pdf" && value && <a href={value} target="_blank" className="text-xs text-royal underline">Ouvrir le document actuel</a>}
         </div>
       </div>
       {error && <p className="field-error">{error}</p>}
@@ -48,7 +48,7 @@ function MarkdownField({ f, value, error }: { f: Field; value: string; error?: s
     <div>
       <div className="mb-2 flex gap-1">
         {(["edit", "preview"] as const).map((t) => (
-          <button key={t} type="button" onClick={() => setTab(t)} className={cn("inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold", tab === t ? "bg-navy text-white" : "text-navy hover:bg-ivory")}>
+          <button key={t} type="button" onClick={() => setTab(t)} className={cn("inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold", tab === t ? "bg-royal text-white" : "text-royal hover:bg-mist")}>
             {t === "edit" ? <><PenLine className="h-3.5 w-3.5" /> Rédiger</> : <><Eye className="h-3.5 w-3.5" /> Aperçu</>}
           </button>
         ))}
@@ -71,7 +71,7 @@ export function ResourceForm({ fields, values, action, relations = {} }: {
   const err = state.errors || {};
 
   return (
-    <form action={formAction} className="grid gap-6 rounded-2xl border border-navy/10 bg-white p-6 md:grid-cols-2 md:p-8">
+    <form action={formAction} className="grid gap-6 rounded-2xl border border-royal/10 bg-white p-6 md:grid-cols-2 md:p-8">
       {fields.map((f) => {
         const v = values[f.name];
         const str = v == null ? "" : String(v);
@@ -86,8 +86,8 @@ export function ResourceForm({ fields, values, action, relations = {} }: {
         if (f.type === "checkbox")
           return (
             <div key={f.name} className={cn(span, "flex flex-col justify-center")}>
-              <label className="flex items-center gap-3 text-sm font-semibold text-navy">
-                <input id={id} type="checkbox" name={f.name} defaultChecked={!!v} className="h-5 w-5 accent-[#12345A]" /> {f.label}
+              <label className="flex items-center gap-3 text-sm font-semibold text-royal">
+                <input id={id} type="checkbox" name={f.name} defaultChecked={!!v} className="h-5 w-5 accent-[#124091]" /> {f.label}
               </label>
               {help}
             </div>
@@ -126,9 +126,9 @@ export function ResourceForm({ fields, values, action, relations = {} }: {
         return <div key={f.name} className={span}>{label}{input}{help}{error}</div>;
       })}
 
-      <div className="flex flex-wrap items-center gap-4 border-t border-navy/10 pt-6 md:col-span-2">
-        <button disabled={pending} className="btn btn-navy">{pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Enregistrer</button>
-        {state.message && <p role="alert" className={cn("text-sm font-medium", state.ok ? "text-sahel" : "text-[#A64B3C]")}>{state.message}</p>}
+      <div className="flex flex-wrap items-center gap-4 border-t border-royal/10 pt-6 md:col-span-2">
+        <button disabled={pending} className="btn btn-royal">{pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Enregistrer</button>
+        {state.message && <p role="alert" className={cn("text-sm font-medium", state.ok ? "text-leaf" : "text-[#A64B3C]")}>{state.message}</p>}
       </div>
     </form>
   );

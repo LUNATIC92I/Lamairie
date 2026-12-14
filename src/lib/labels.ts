@@ -48,9 +48,9 @@ export const projectStatusLabels: Record<ProjectStatus, string> = {
 };
 
 export const projectStatusColors: Record<ProjectStatus, string> = {
-  PLANIFIE: "#8A96A6",
-  EN_COURS: "#D6A642",
-  ACHEVE: "#287A58",
+  PLANIFIE: "#7C8AA0",
+  EN_COURS: "#3466BB",
+  ACHEVE: "#21A039",
   SUSPENDU: "#A64B3C",
 };
 

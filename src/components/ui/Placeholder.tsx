@@ -12,7 +12,7 @@ export function PlaceholderTag({ label = "Contenu provisoire", className }: { la
 
 export function PlaceholderNotice({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div role="note" className={cn("flex gap-3 rounded-xl border border-dashed border-gold-600/50 bg-gold-100/50 p-4 text-sm leading-relaxed text-gold-700", className)}>
+    <div role="note" className={cn("flex gap-3 rounded-xl border border-dashed border-amber-600/50 bg-amber-100/60 p-4 text-sm leading-relaxed text-amber-700", className)}>
       <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
       <div>{children}</div>
     </div>

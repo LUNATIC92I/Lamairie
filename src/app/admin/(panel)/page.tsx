@@ -46,19 +46,19 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         description="Vue d'ensemble de l'activité du portail."
         actions={
           <>
-            {can(user.role, "articles") && <Link href="/admin/contenus/actualites/nouveau" className="btn btn-navy !py-2.5"><Plus className="h-4 w-4" /> Nouvelle actualité</Link>}
+            {can(user.role, "articles") && <Link href="/admin/contenus/actualites/nouveau" className="btn btn-royal !py-2.5"><Plus className="h-4 w-4" /> Nouvelle actualité</Link>}
             {can(user.role, "requests") && <Link href="/admin/demandes?statut=RECU" className="btn btn-outline !py-2.5">Demandes à traiter ({st("RECU")})</Link>}
           </>
         }
       />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {tiles.map(({ label, value, sub, Icon, href }) => (
-          <Link key={label} href={href} className="group rounded-2xl border border-navy/10 bg-white p-6 transition hover:border-navy/30 hover:shadow-soft">
+          <Link key={label} href={href} className="group rounded-2xl border border-royal/10 bg-white p-6 transition hover:border-royal/30 hover:shadow-soft">
             <div className="flex items-center justify-between">
-              <Icon className="h-5 w-5 text-gold-600" />
-              <ArrowRight className="h-4 w-4 text-navy/30 transition group-hover:translate-x-1 group-hover:text-navy" />
+              <Icon className="h-5 w-5 text-leaf-600" />
+              <ArrowRight className="h-4 w-4 text-royal/30 transition group-hover:translate-x-1 group-hover:text-royal" />
             </div>
-            <p className="mt-5 font-serif text-4xl font-semibold text-navy">{value}</p>
+            <p className="mt-5 font-serif text-4xl font-semibold text-royal">{value}</p>
             <p className="mt-1 text-sm font-semibold text-stone-700">{label}</p>
             {sub && <p className="text-xs text-stone-500">{sub}</p>}
           </Link>
@@ -68,41 +68,41 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       {can(user.role, "requests") && (
         <div className="mt-8 grid gap-6 lg:grid-cols-5">
           <Card className="lg:col-span-2">
-            <h2 className="font-semibold text-navy">Demandes citoyennes par statut</h2>
+            <h2 className="font-semibold text-royal">Demandes citoyennes par statut</h2>
             <ul className="mt-5 space-y-3">
               {(["RECU", "EN_COURS", "TRAITE", "CLOS"] as const).map((s) => (
                 <li key={s} className="flex items-center justify-between text-sm">
                   <Link href={`/admin/demandes?statut=${s}`} className="hover:underline">{requestStatusLabels[s]}</Link>
-                  <span className="font-serif text-xl text-navy">{st(s)}</span>
+                  <span className="font-serif text-xl text-royal">{st(s)}</span>
                 </li>
               ))}
             </ul>
-            <h3 className="mt-8 text-sm font-semibold text-navy">Par type (30 derniers jours)</h3>
+            <h3 className="mt-8 text-sm font-semibold text-royal">Par type (30 derniers jours)</h3>
             <ul className="mt-3 space-y-2.5">
               {reqByType.length === 0 && <li className="text-sm text-stone-500">Aucune demande sur la période.</li>}
               {reqByType.sort((a, b) => b._count - a._count).map((t) => (
                 <li key={t.type}>
                   <div className="flex justify-between text-xs text-stone-700"><span>{requestTypeLabels[t.type]}</span><span className="font-semibold">{t._count}</span></div>
-                  <div className="mt-1 h-1.5 rounded-full bg-stone"><div className="h-full rounded-full bg-navy" style={{ width: `${(t._count / maxType) * 100}%` }} /></div>
+                  <div className="mt-1 h-1.5 rounded-full bg-stone"><div className="h-full rounded-full bg-royal" style={{ width: `${(t._count / maxType) * 100}%` }} /></div>
                 </li>
               ))}
             </ul>
           </Card>
           <Card className="lg:col-span-3">
             <div className="flex items-center justify-between">
-              <h2 className="font-semibold text-navy">Dernières demandes</h2>
-              <Link href="/admin/demandes" className="text-sm font-semibold text-navy hover:underline">Tout voir</Link>
+              <h2 className="font-semibold text-royal">Dernières demandes</h2>
+              <Link href="/admin/demandes" className="text-sm font-semibold text-royal hover:underline">Tout voir</Link>
             </div>
-            <ul className="mt-4 divide-y divide-navy/10">
+            <ul className="mt-4 divide-y divide-royal/10">
               {recentReq.length === 0 && <li className="py-6 text-sm text-stone-500">Aucune demande reçue.</li>}
               {recentReq.map((r) => (
                 <li key={r.id}>
-                  <Link href={`/admin/demandes/${r.id}`} className="flex items-center justify-between gap-4 py-3 hover:bg-ivory/60">
+                  <Link href={`/admin/demandes/${r.id}`} className="flex items-center justify-between gap-4 py-3 hover:bg-mist/60">
                     <span className="min-w-0">
-                      <span className="block truncate text-sm font-semibold text-navy">{r.subject}</span>
+                      <span className="block truncate text-sm font-semibold text-royal">{r.subject}</span>
                       <span className="text-xs text-stone-500">{r.reference} · {requestTypeLabels[r.type]} · {formatDate(r.createdAt, true)}</span>
                     </span>
-                    <StatusPill tone={r.status === "RECU" ? "gold" : r.status === "EN_COURS" ? "navy" : r.status === "TRAITE" ? "green" : "gray"}>{requestStatusLabels[r.status]}</StatusPill>
+                    <StatusPill tone={r.status === "RECU" ? "amber" : r.status === "EN_COURS" ? "royal" : r.status === "TRAITE" ? "green" : "gray"}>{requestStatusLabels[r.status]}</StatusPill>
                   </Link>
                 </li>
               ))}
@@ -112,11 +112,11 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       )}
 
       <Card className="mt-6">
-        <h2 className="font-semibold text-navy">Journal d&apos;activité</h2>
+        <h2 className="font-semibold text-royal">Journal d&apos;activité</h2>
         <ul className="mt-4 space-y-3 text-sm">
           {logs.map((l) => (
             <li key={l.id} className="flex flex-wrap justify-between gap-2">
-              <span><strong className="text-navy">{l.user?.name || "Système"}</strong> {actionLabels[l.action] || l.action} {l.action !== "login" && <>« {l.label} » <span className="text-stone-500">({l.entity})</span></>}</span>
+              <span><strong className="text-royal">{l.user?.name || "Système"}</strong> {actionLabels[l.action] || l.action} {l.action !== "login" && <>« {l.label} » <span className="text-stone-500">({l.entity})</span></>}</span>
               <span className="text-xs text-stone-500">{new Intl.DateTimeFormat("fr-FR", { dateStyle: "short", timeStyle: "short", timeZone: "Africa/Ndjamena" }).format(l.createdAt)}</span>
             </li>
           ))}

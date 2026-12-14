@@ -40,9 +40,9 @@ export function ProjectMap({ projects, center = [12.11, 15.05], zoom = 12, heigh
           .bindPopup(
             `<div style="min-width:220px;font-family:inherit">
               <p style="margin:0;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${p.color}">${esc(p.statusLabel)}${p.slug ? ` · ${p.progress} %` : ""}</p>
-              <p style="margin:6px 0 4px;font-size:15px;font-weight:700;color:#12345A;line-height:1.3">${esc(p.title)}</p>
-              <p style="margin:0 0 10px;font-size:12px;color:#4E5B6C">${esc(p.location)}</p>
-              ${p.slug ? `<a href="/projets/${encodeURIComponent(p.slug)}" style="font-size:13px;font-weight:700;color:#12345A;text-decoration:underline;text-decoration-color:#D6A642;text-underline-offset:3px">Voir la fiche projet →</a>` : ""}
+              <p style="margin:6px 0 4px;font-size:15px;font-weight:700;color:#124091;line-height:1.3">${esc(p.title)}</p>
+              <p style="margin:0 0 10px;font-size:12px;color:#45526A">${esc(p.location)}</p>
+              ${p.slug ? `<a href="/projets/${encodeURIComponent(p.slug)}" style="font-size:13px;font-weight:700;color:#124091;text-decoration:underline;text-decoration-color:#21A039;text-underline-offset:3px">Voir la fiche projet →</a>` : ""}
             </div>`,
           );
         bounds.push([p.latitude, p.longitude]);

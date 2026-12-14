@@ -15,16 +15,16 @@ export function ActionForm({ action, children, submitLabel = "Enregistrer", clas
   const [state, formAction, pending] = useActionState(action, { ok: false });
   const errs = Object.entries(state.errors || {});
   return (
-    <form action={formAction} className={cn("rounded-2xl border border-navy/10 bg-white p-6 md:p-8", className)}>
+    <form action={formAction} className={cn("rounded-2xl border border-royal/10 bg-white p-6 md:p-8", className)}>
       {children}
       {errs.length > 0 && (
         <ul role="alert" className="mt-6 space-y-1 rounded-xl bg-[#A64B3C]/10 p-4 text-sm text-[#8A3A2C]">
           {errs.map(([k, v]) => <li key={k}>{v}</li>)}
         </ul>
       )}
-      <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-navy/10 pt-6">
-        <button disabled={pending} className="btn btn-navy">{pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} {submitLabel}</button>
-        {state.message && <p role="status" className={cn("text-sm font-medium", state.ok ? "text-sahel" : "text-[#A64B3C]")}>{state.message}</p>}
+      <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-royal/10 pt-6">
+        <button disabled={pending} className="btn btn-royal">{pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} {submitLabel}</button>
+        {state.message && <p role="status" className={cn("text-sm font-medium", state.ok ? "text-leaf" : "text-[#A64B3C]")}>{state.message}</p>}
       </div>
     </form>
   );

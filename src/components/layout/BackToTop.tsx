@@ -18,7 +18,7 @@ export function BackToTop() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 10 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-navy text-white shadow-lift transition hover:bg-gold hover:text-navy-950"
+          className="fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-royal text-white shadow-lift transition hover:bg-leaf hover:text-royal-950"
           aria-label="Revenir en haut de la page"
         >
           <ArrowUp className="h-5 w-5" />

@@ -52,14 +52,14 @@ export default async function ActualitesPage({ searchParams }: Props) {
 
       <section className="section !pt-12">
         <div className="container">
-          <div className="flex flex-col gap-6 border-b border-navy/10 pb-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-6 border-b border-royal/10 pb-8 lg:flex-row lg:items-center lg:justify-between">
             <nav aria-label="Catégories" className="scrollbar-none -mx-5 flex gap-1 overflow-x-auto px-5 lg:mx-0 lg:flex-wrap lg:px-0">
               {[["", "Tout"], ...Object.entries(articleCategoryLabels)].map(([k, l]) => (
                 <Link
                   key={k}
                   href={href({ categorie: k || undefined, page: 1 })}
                   aria-current={(category || "") === k ? "page" : undefined}
-                  className={cn("shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition", (category || "") === k ? "bg-navy text-white" : "text-navy hover:bg-navy/5")}
+                  className={cn("shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition", (category || "") === k ? "bg-royal text-white" : "text-royal hover:bg-royal/5")}
                 >
                   {l}
                 </Link>
@@ -68,7 +68,7 @@ export default async function ActualitesPage({ searchParams }: Props) {
             <form role="search" className="relative w-full lg:w-80">
               {category && <input type="hidden" name="categorie" value={category} />}
               <label htmlFor="news-q" className="sr-only">Rechercher une actualité</label>
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-navy/50" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-royal/50" />
               <input id="news-q" name="q" defaultValue={q} placeholder="Rechercher…" className="field !rounded-full !py-2.5 !pl-11" />
             </form>
           </div>
@@ -84,13 +84,13 @@ export default async function ActualitesPage({ searchParams }: Props) {
               </div>
               <div className="lg:col-span-5">
                 <p className="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-wider">
-                  <span className="text-gold-700">{articleCategoryLabels[first.category]}</span>
+                  <span className="text-leaf-700">{articleCategoryLabels[first.category]}</span>
                   <time className="text-stone-500" dateTime={first.publishedAt.toISOString()}>{formatDate(first.publishedAt)}</time>
                   {first.isPlaceholder && <PlaceholderTag label="Exemple" />}
                 </p>
-                <h2 className="mt-4 font-serif text-3xl font-semibold leading-tight text-navy md:text-[2.6rem]">{first.title}</h2>
+                <h2 className="mt-4 font-serif text-3xl font-semibold leading-tight text-royal md:text-[2.6rem]">{first.title}</h2>
                 <p className="mt-4 text-lg leading-relaxed text-stone-700">{first.excerpt}</p>
-                <span className="mt-6 inline-flex items-center gap-2 font-semibold text-navy">Lire l&apos;article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+                <span className="mt-6 inline-flex items-center gap-2 font-semibold text-royal">Lire l&apos;article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
               </div>
             </Link>
           )}
@@ -103,11 +103,11 @@ export default async function ActualitesPage({ searchParams }: Props) {
                     {a.coverImage && <Image src={a.coverImage} alt="" fill sizes="(min-width:1024px) 30vw, (min-width:768px) 45vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />}
                   </div>
                   <p className="mt-5 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-wider">
-                    <span className="text-gold-700">{articleCategoryLabels[a.category]}</span>
+                    <span className="text-leaf-700">{articleCategoryLabels[a.category]}</span>
                     <time className="text-stone-500" dateTime={a.publishedAt.toISOString()}>{formatDate(a.publishedAt, true)}</time>
                     {a.isPlaceholder && <PlaceholderTag label="Exemple" />}
                   </p>
-                  <h3 className="mt-3 text-xl font-bold leading-snug text-navy group-hover:underline group-hover:decoration-gold group-hover:decoration-2 group-hover:underline-offset-4">{a.title}</h3>
+                  <h3 className="mt-3 text-xl font-bold leading-snug text-royal group-hover:underline group-hover:decoration-leaf group-hover:decoration-2 group-hover:underline-offset-4">{a.title}</h3>
                   <p className="mt-2 line-clamp-3 text-stone-700">{a.excerpt}</p>
                 </Link>
               </StaggerItem>
@@ -115,8 +115,8 @@ export default async function ActualitesPage({ searchParams }: Props) {
           </Stagger>
 
           {items.length === 0 && (
-            <div className="mt-10 rounded-3xl border border-dashed border-navy/20 p-12 text-center">
-              <p className="font-serif text-2xl text-navy">Aucune publication trouvée.</p>
+            <div className="mt-10 rounded-3xl border border-dashed border-royal/20 p-12 text-center">
+              <p className="font-serif text-2xl text-royal">Aucune publication trouvée.</p>
               <Link href="/actualites" className="btn btn-outline mt-6">Réinitialiser les filtres</Link>
             </div>
           )}
@@ -126,7 +126,7 @@ export default async function ActualitesPage({ searchParams }: Props) {
               {page > 1 && <Link href={href({ page: page - 1 })} className="btn btn-outline !px-4 !py-2.5" aria-label="Page précédente"><ArrowLeft className="h-4 w-4" /></Link>}
               {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
                 <Link key={n} href={href({ page: n })} aria-current={n === page ? "page" : undefined}
-                  className={cn("flex h-11 w-11 items-center justify-center rounded-full text-sm font-semibold transition", n === page ? "bg-navy text-white" : "text-navy hover:bg-navy/5")}>
+                  className={cn("flex h-11 w-11 items-center justify-center rounded-full text-sm font-semibold transition", n === page ? "bg-royal text-white" : "text-royal hover:bg-royal/5")}>
                   {n}
                 </Link>
               ))}

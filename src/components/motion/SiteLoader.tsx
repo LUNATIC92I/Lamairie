@@ -22,7 +22,7 @@ export function SiteLoader() {
       {show && (
         <motion.div
           key="loader"
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-navy-950"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-royal-950"
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
           aria-hidden
@@ -36,7 +36,7 @@ export function SiteLoader() {
             >
               <svg width="132" height="132" viewBox="0 0 132 132" className="absolute -inset-[6px] -rotate-90">
                 <motion.circle
-                  cx="66" cy="66" r="63" fill="none" stroke="#D6A642" strokeWidth="1.5"
+                  cx="66" cy="66" r="63" fill="none" stroke="#21A039" strokeWidth="1.5"
                   initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.3, ease: "easeInOut" }}
                 />
               </svg>
@@ -46,7 +46,7 @@ export function SiteLoader() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35, duration: 0.6 }}
-              className="text-xs font-bold uppercase tracking-[0.3em] text-gold-300"
+              className="text-xs font-bold uppercase tracking-[0.3em] text-leaf-300"
             >
               {brand.name}
             </motion.p>

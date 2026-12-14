@@ -32,7 +32,7 @@ export default async function ParticipationPage({ searchParams }: Props) {
             <CitizenRequestForm defaultType={sp.type} defaultService={sp.service?.slice(0, 120)} />
           </div>
           <aside className="space-y-6 lg:col-span-4">
-            <Reveal className="rounded-3xl bg-navy p-8 text-white lg:sticky lg:top-32">
+            <Reveal className="rounded-3xl bg-royal p-8 text-white lg:sticky lg:top-32">
               <p className="eyebrow eyebrow-light">Comment ça marche ?</p>
               <ol className="mt-6 space-y-6">
                 {[
@@ -41,14 +41,14 @@ export default async function ParticipationPage({ searchParams }: Props) {
                   { I: SearchCheck, t: "Vous suivez son traitement", d: "Consultez l'état d'avancement et la réponse des services en ligne." },
                 ].map(({ I, t, d }, i) => (
                   <li key={t} className="flex gap-4">
-                    <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-gold"><I className="h-5 w-5" /><span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[0.65rem] font-bold text-navy-950">{i + 1}</span></span>
+                    <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-leaf"><I className="h-5 w-5" /><span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-leaf text-[0.65rem] font-bold text-royal-950">{i + 1}</span></span>
                     <span><strong className="block">{t}</strong><span className="text-sm text-white/70">{d}</span></span>
                   </li>
                 ))}
               </ol>
-              <Link href="/participation/suivi" className="btn btn-gold mt-8 w-full">Suivre une demande existante</Link>
+              <Link href="/participation/suivi" className="btn btn-leaf mt-8 w-full">Suivre une demande existante</Link>
               <p className="mt-6 flex gap-3 text-xs leading-relaxed text-white/60">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-gold" />
+                <ShieldCheck className="h-4 w-4 shrink-0 text-leaf" />
                 En cas d&apos;urgence mettant en danger des personnes, contactez directement les services de secours.
               </p>
             </Reveal>

@@ -6,7 +6,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useRef } from "react";
 import { ArrowRight, ArrowDown } from "lucide-react";
 import { brand } from "@/config/site";
-import { Star } from "@/components/ui/Crenel";
+import { SealRings, Star } from "@/components/ui/Motifs";
 
 const ease = [0.2, 0.7, 0.2, 1] as const;
 
@@ -22,14 +22,25 @@ export function Hero({ image, imageAlt, credit }: { image: string; imageAlt: str
   const words = ["MAIRIE", "DE", "N'DJAMENA"];
 
   return (
-    <section ref={ref} className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-navy-950 text-white">
+    <section ref={ref} className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-royal-950 text-white">
       <motion.div style={{ y, scale }} className="absolute inset-0 -z-20 will-change-transform">
         <Image src={image} alt={imageAlt} fill priority sizes="100vw" className="object-cover" />
       </motion.div>
       {/* Voile : lisibilité sans dégradé tape-à-l'œil */}
-      <div className="absolute inset-0 -z-10 bg-navy-950/45" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950 via-navy-950/30 to-navy-950/10" />
+      <div className="absolute inset-0 -z-10 bg-royal-950/45" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-royal-950 via-royal-950/35 to-royal-950/10" />
+      <div className="absolute inset-0 -z-10 bg-brand-glow opacity-70" />
       <div className="grain absolute inset-0 -z-10" />
+      {/* Anneau du sceau communal, en filigrane */}
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute -right-40 top-1/2 -z-10 hidden w-[min(62vw,860px)] -translate-y-1/2 text-white/[0.13] lg:block"
+        initial={{ opacity: 0, rotate: -12, scale: 0.94 }}
+        animate={{ opacity: 1, rotate: 0, scale: 1 }}
+        transition={{ duration: 1.8, delay: 0.3, ease }}
+      >
+        <SealRings className="h-auto w-full" />
+      </motion.div>
 
       <motion.div style={{ y: contentY, opacity: contentOpacity }} className="container relative pb-36 pt-40 md:pb-44">
         <motion.p
@@ -41,11 +52,11 @@ export function Hero({ image, imageAlt, credit }: { image: string; imageAlt: str
           {brand.officialName} · Capitale de la {brand.country}
         </motion.p>
 
-        <h1 className="mt-6 font-sans text-display font-extrabold text-white text-shadow-soft" aria-label="Mairie de N'Djamena">
+        <h1 className="mt-6 font-serif text-display font-bold text-white text-shadow-soft" aria-label="Mairie de N'Djamena">
           {words.map((w, i) => (
             <span key={w} className="mr-[0.22em] inline-block overflow-hidden pb-[0.06em] align-bottom last:mr-0" aria-hidden>
               <motion.span
-                className={`inline-block ${i === 2 ? "text-gold-300" : ""}`}
+                className={`inline-block ${i === 2 ? "text-leaf-300" : ""}`}
                 initial={{ y: "105%" }}
                 animate={{ y: "0%" }}
                 transition={{ duration: 1, delay: 0.35 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
@@ -63,8 +74,8 @@ export function Hero({ image, imageAlt, credit }: { image: string; imageAlt: str
           className="mt-8 flex max-w-xl origin-left items-center gap-3"
           aria-hidden
         >
-          <span className="h-px flex-1 bg-gold/70" />
-          <Star className="text-gold" />
+          <span className="h-[2px] flex-1 rounded-full bg-gradient-to-r from-leaf to-leaf/0" />
+          <Star className="text-leaf-300" size={18} />
         </motion.div>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -87,7 +98,7 @@ export function Hero({ image, imageAlt, credit }: { image: string; imageAlt: str
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 1.15, ease }}
           >
-            <Link href="/municipalite" className="btn btn-gold">
+            <Link href="/municipalite" className="btn btn-leaf">
               Découvrir la municipalité <ArrowRight className="btn-arrow h-4 w-4" />
             </Link>
             <Link href="/services" className="btn btn-ghost-light">
