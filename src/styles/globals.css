@@ -1,0 +1,110 @@
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/source-serif-4/opsz.css";
+@import "@fontsource-variable/source-serif-4/opsz-italic.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --navy: #12345a;
+    --gold: #d6a642;
+    --ivory: #f8f7f2;
+    --header-h: 84px;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 24px);
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: hidden;
+  }
+  ::selection { background: #d6a64255; }
+  h1, h2, h3, h4 { @apply text-navy; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+  img { @apply select-none; }
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.72rem] font-bold uppercase tracking-label text-gold-700;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-px w-8 bg-current;
+  }
+  .eyebrow-light { @apply text-gold-300; }
+
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full px-6 py-3.5 text-sm font-semibold tracking-wide transition-[transform,box-shadow,background-color,color] duration-300 ease-out;
+    @apply active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60;
+  }
+  .btn .btn-arrow { @apply transition-transform duration-300; }
+  .btn:hover .btn-arrow { transform: translateX(4px); }
+  .btn-gold { @apply bg-gold text-navy-950 shadow-[0_10px_30px_-12px_rgba(214,166,66,.7)] hover:bg-gold-300; }
+  .btn-navy { @apply bg-navy text-white hover:bg-navy-700; }
+  .btn-ghost-light { @apply border border-white/35 text-white backdrop-blur-sm hover:border-white hover:bg-white/10; }
+  .btn-outline { @apply border border-navy/20 text-navy hover:border-navy hover:bg-navy hover:text-white; }
+
+  .link-underline {
+    @apply relative;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size .35s ease;
+  }
+  .link-underline:hover { background-size: 100% 1px; }
+
+  .section { @apply py-20 md:py-28; }
+
+  .field-label { @apply mb-1.5 block text-sm font-semibold text-navy; }
+  .field {
+    @apply block w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-[0.95rem] text-ink placeholder:text-stone-500;
+    @apply transition focus:border-navy focus:outline-none focus:ring-4 focus:ring-navy/10;
+  }
+  .field-error { @apply mt-1.5 text-sm text-[#A64B3C]; }
+
+  .placeholder-tag {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-dashed border-gold-600/60 bg-gold-100/70 px-2.5 py-0.5 text-[0.68rem] font-bold uppercase tracking-wider text-gold-700;
+  }
+
+  .prose-mairie {
+    @apply prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-headings:text-navy prose-a:text-navy prose-a:decoration-gold prose-a:underline-offset-4 prose-strong:text-navy prose-blockquote:border-l-gold prose-blockquote:font-serif prose-blockquote:text-navy prose-li:marker:text-gold-600;
+  }
+}
+
+@layer utilities {
+  .bg-weave {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%2312345A' stroke-opacity='.07' stroke-width='1'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z'/%3E%3Cpath d='M28 16 40 28 28 40 16 28Z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .bg-weave-light {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23D6A642' stroke-opacity='.12' stroke-width='1'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z'/%3E%3Cpath d='M28 16 40 28 28 40 16 28Z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .grain::after {
+    content: "";
+    position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  }
+  .text-shadow-soft { text-shadow: 0 1px 24px rgba(10, 29, 51, .35); }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+}
+
+/* Leaflet */
+.leaflet-container { font-family: inherit; background: #e9edf1; }
+.leaflet-popup-content-wrapper { border-radius: 12px; box-shadow: 0 20px 40px -20px rgba(18,52,90,.5); }
+.leaflet-popup-content { margin: 14px 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,312 @@
+// Schéma de données — Portail de la Mairie de N'Djamena
+// Base : PostgreSQL. Toutes les données affichées sur le site sont administrables.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Utilisateurs & rôles
+// ---------------------------------------------------------------------------
+
+enum Role {
+  SUPER_ADMIN // Tous les droits, y compris la gestion des comptes
+  ADMIN // Tout le contenu, les messages citoyens et les paramètres
+  EDITOR // Communication : actualités, publications, galerie, projets
+  AGENT // Relation citoyens : messages et fiches des services
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(EDITOR)
+  active       Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  logs         AuditLog[]
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String // create | update | delete | login ...
+  entity    String
+  label     String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Actualités & communication
+// ---------------------------------------------------------------------------
+
+enum ArticleCategory {
+  ACTUALITE
+  COMMUNIQUE
+  ANNONCE
+  EVENEMENT
+  DISCOURS
+  SENSIBILISATION
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model Article {
+  id            String          @id @default(cuid())
+  slug          String          @unique
+  title         String
+  excerpt       String
+  content       String
+  coverImage    String?
+  coverAlt      String?
+  category      ArticleCategory @default(ACTUALITE)
+  status        PublishStatus   @default(DRAFT)
+  featured      Boolean         @default(false)
+  isPlaceholder Boolean         @default(false)
+  eventDate     DateTime?
+  eventPlace    String?
+  publishedAt   DateTime        @default(now())
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([status, publishedAt])
+  @@index([category])
+}
+
+enum PublicationType {
+  ARRETE
+  DELIBERATION
+  BUDGET
+  RAPPORT
+  AVIS
+  GUIDE
+}
+
+model Publication {
+  id            String          @id @default(cuid())
+  slug          String          @unique
+  title         String
+  type          PublicationType @default(ARRETE)
+  reference     String?
+  description   String
+  fileUrl       String?
+  fileSize      String?
+  status        PublishStatus   @default(PUBLISHED)
+  isPlaceholder Boolean         @default(false)
+  publishedAt   DateTime        @default(now())
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+// ---------------------------------------------------------------------------
+// Services municipaux
+// ---------------------------------------------------------------------------
+
+enum ServiceCategory {
+  ETAT_CIVIL
+  DEMARCHES
+  URBANISME
+  CADRE_DE_VIE
+  ECONOMIE
+}
+
+model Service {
+  id            String          @id @default(cuid())
+  slug          String          @unique
+  title         String
+  category      ServiceCategory
+  summary       String
+  description   String
+  conditions    String // une ligne = un élément
+  documents     String // une ligne = un élément
+  procedure     String // une ligne = une étape
+  fees          String?
+  delay         String?
+  hours         String?
+  office        String?
+  phone         String?
+  email         String?
+  keywords      String?
+  order         Int             @default(0)
+  published     Boolean         @default(true)
+  isPlaceholder Boolean         @default(true)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+}
+
+// ---------------------------------------------------------------------------
+// Projets & développement urbain
+// ---------------------------------------------------------------------------
+
+enum ProjectCategory {
+  VOIRIE
+  ASSAINISSEMENT
+  ECLAIRAGE
+  ESPACES_VERTS
+  AMENAGEMENT
+  EQUIPEMENTS
+  MODERNISATION
+  ECONOMIE_LOCALE
+}
+
+enum ProjectStatus {
+  PLANIFIE
+  EN_COURS
+  ACHEVE
+  SUSPENDU
+}
+
+model Project {
+  id            String          @id @default(cuid())
+  slug          String          @unique
+  title         String
+  category      ProjectCategory
+  status        ProjectStatus   @default(PLANIFIE)
+  summary       String
+  description   String
+  location      String
+  district      String?
+  latitude      Float?
+  longitude     Float?
+  progress      Int             @default(0)
+  startDate     DateTime?
+  endDate       DateTime?
+  budget        String?
+  funding       String?
+  coverImage    String?
+  beforeImage   String?
+  afterImage    String?
+  published     Boolean         @default(true)
+  isPlaceholder Boolean         @default(true)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+}
+
+// ---------------------------------------------------------------------------
+// Galerie
+// ---------------------------------------------------------------------------
+
+enum GalleryCategory {
+  VILLE
+  ACTIVITES
+  INFRASTRUCTURES
+  EVENEMENTS
+  PROJETS
+  PATRIMOINE
+}
+
+model GalleryImage {
+  id        String          @id @default(cuid())
+  title     String
+  caption   String?
+  category  GalleryCategory
+  url       String
+  width     Int?
+  height    Int?
+  credit    String?
+  order     Int             @default(0)
+  createdAt DateTime        @default(now())
+}
+
+// ---------------------------------------------------------------------------
+// Organisation municipale (organigramme)
+// ---------------------------------------------------------------------------
+
+enum OrgUnitType {
+  EXECUTIF
+  CONSEIL
+  CABINET
+  DIRECTION
+  SERVICE
+  ARRONDISSEMENT
+}
+
+model OrgUnit {
+  id          String      @id @default(cuid())
+  name        String
+  type        OrgUnitType
+  headName    String?
+  headTitle   String?
+  description String?
+  missions    String?
+  phone       String?
+  email       String?
+  order       Int         @default(0)
+  parentId    String?
+  parent      OrgUnit?    @relation("OrgTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children    OrgUnit[]   @relation("OrgTree")
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+// ---------------------------------------------------------------------------
+// Relation citoyens
+// ---------------------------------------------------------------------------
+
+enum RequestType {
+  RECLAMATION
+  SIGNALEMENT
+  ASSAINISSEMENT
+  VOIRIE
+  SUGGESTION
+  INFORMATION
+  CONTACT
+}
+
+enum RequestStatus {
+  RECU
+  EN_COURS
+  TRAITE
+  CLOS
+}
+
+model CitizenRequest {
+  id             String        @id @default(cuid())
+  reference      String        @unique
+  type           RequestType
+  status         RequestStatus @default(RECU)
+  subject        String
+  message        String
+  fullName       String
+  email          String
+  phone          String?
+  district       String?
+  address        String?
+  targetService  String?
+  publicResponse String?
+  internalNote   String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Paramètres (coordonnées, page du maire, chiffres clés) — stockés en JSON
+// ---------------------------------------------------------------------------
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
